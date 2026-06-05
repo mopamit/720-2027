@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הגשה לקול קורא 720 תשפ"ז - Prismind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f1e8; --paper-2:#fbf9f3; --ink:#23241f; --ink-soft:#4a4c44;
+  --line:#e0d9c8; --teal:#0d5c54; --teal-deep:#093f3a;
+  --teal-tint:#e6efed; --teal-tint-2:#eef4f2; --gold:#b07a2c;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;
+  background:radial-gradient(1200px 600px at 100% -10%,#ffffff55,transparent 60%),var(--paper);
+  color:var(--ink);font-family:'Assistant',-apple-system,system-ui,sans-serif;
+  font-size:16px;line-height:1.7;direction:rtl;}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(20px,4vw,56px);}
+
+/* Masthead */
+.masthead{position:relative;padding:clamp(34px,5vw,60px) clamp(28px,4vw,56px) clamp(30px,4vw,46px);
+  background:linear-gradient(135deg,var(--teal-deep),var(--teal));color:#fdfcf7;
+  border-radius:20px;overflow:hidden;
+  box-shadow:0 24px 60px -28px rgba(9,63,58,.55);
+  animation:rise .8s cubic-bezier(.2,.8,.2,1) both;}
+.masthead::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;
+  background:linear-gradient(90deg,#e63946,#f3a712,#f6e05e,#2a9d8f,#2563eb,#7c3aed);}
+.masthead .kicker{font-size:.82rem;letter-spacing:.28em;text-transform:uppercase;
+  opacity:.82;margin:0 0 14px;font-weight:600;}
+.masthead h1{font-family:'Frank Ruhl Libre',serif;font-weight:800;
+  font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.18;margin:0;}
+.masthead .brand{color:#f6e6b8;}
+.masthead .glow{position:absolute;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,#ffffff22,transparent 62%);
+  top:-160px;left:-120px;pointer-events:none;}
+
+/* Feature sections */
+.feature{margin-top:clamp(26px,3vw,40px);background:var(--paper-2);
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:0 14px 36px -30px rgba(35,36,31,.5);
+  animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);}
+.feature-head{display:flex;align-items:center;gap:16px;
+  padding:18px clamp(18px,2.5vw,28px);
+  background:linear-gradient(90deg,var(--teal-tint),transparent);
+  border-bottom:1px solid var(--line);}
+.fnum{flex:0 0 auto;width:42px;height:42px;border-radius:11px;
+  display:grid;place-items:center;background:var(--teal);color:#fff;
+  font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:1.25rem;
+  box-shadow:0 6px 16px -8px rgba(13,92,84,.7);}
+.fname{margin:0;font-family:'Frank Ruhl Libre',serif;font-weight:700;
+  font-size:clamp(1.25rem,2.4vw,1.6rem);color:var(--teal-deep);
+  letter-spacing:-.01em;line-height:1.25;}
+
+/* Table – fixed layout so columns never stretch */
+.table-wrap{width:100%;overflow-x:auto;}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.95rem;}
+thead th{background:var(--teal-tint-2);color:var(--teal-deep);font-weight:700;
+  text-align:right;padding:13px 14px;border-bottom:2px solid var(--line);
+  font-size:.86rem;letter-spacing:.01em;vertical-align:bottom;}
+tbody td{padding:14px;border-bottom:1px solid var(--line);
+  vertical-align:top;color:var(--ink-soft);overflow:hidden;}
+tbody tr:nth-child(even){background:#f2eee3;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--teal-tint);transition:background .2s;}
+.c-sub{text-align:center;}
+td.c-sub{font-family:'Frank Ruhl Libre',serif;font-weight:700;
+  font-size:1.15rem;color:var(--teal);text-align:center;}
+.c-req{color:var(--ink);font-weight:500;}
+td.c-cap, td.c-req{word-break:break-word;}
+.c-link{vertical-align:top;padding:10px 10px;}
+.empty{color:#b7b09c;}
+
+/* Video cards – fixed 200px wide, never wider */
+.vid-stack{display:flex;flex-direction:column;gap:8px;width:200px;}
+.vid-card{width:200px;cursor:pointer;border-radius:10px;overflow:hidden;
+  background:#101918;border:1px solid rgba(255,255,255,.08);
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 14px -6px rgba(0,0,0,.45);}
+.vid-card:hover{transform:translateY(-2px);box-shadow:0 10px 28px -8px rgba(0,0,0,.6);}
+
+/* Thumbnail: real iframe + click-shield overlay */
+.vid-thumb-wrap{position:relative;width:200px;height:113px;overflow:hidden;background:#1a2e2a;}
+.vid-preview-frame{
+  position:absolute;inset:0;width:100%;height:100%;
+  border:none;pointer-events:none;
+  /* scale up slightly to hide iframe chrome/title bars */
+  transform:scale(1.04);transform-origin:center center;
+}
+.vid-shield{
+  position:absolute;inset:0;z-index:2;cursor:pointer;
+  background:rgba(0,0,0,.12);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;}
+.vid-card:hover .vid-shield{background:rgba(0,0,0,.04);}
+.vid-play-icon svg{width:44px;height:44px;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.5));
+  transition:transform .2s;}
+.vid-card:hover .vid-play-icon svg{transform:scale(1.14);}
+.vid-label{padding:6px 10px 2px;font-size:.78rem;font-weight:700;
+  color:#c8e8e4;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vid-open-btn{padding:4px 10px 8px;font-size:.77rem;color:#5cbfb5;
+  font-weight:600;letter-spacing:.02em;}
+.vid-open-btn span{color:var(--gold);}
+.vid-card:hover .vid-open-btn{color:#8edcd6;}
+.vid-other a{color:var(--teal);font-size:.82rem;word-break:break-all;}
+
+/* Modal */
+#vid-modal{display:none;position:fixed;inset:0;z-index:9999;
+  background:rgba(4,20,18,.9);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  align-items:center;justify-content:center;padding:20px;}
+#vid-modal.open{display:flex;animation:fadein .2s ease both;}
+#vid-modal-inner{position:relative;width:100%;max-width:980px;
+  border-radius:16px;overflow:hidden;
+  box-shadow:0 40px 100px -20px rgba(0,0,0,.9);background:#000;}
+#vid-modal-iframe{width:100%;aspect-ratio:16/9;border:none;display:block;}
+#vid-modal-close{position:absolute;top:12px;right:12px;z-index:10;
+  background:rgba(0,0,0,.7);border:1.5px solid rgba(255,255,255,.3);
+  color:#fff;border-radius:50%;width:38px;height:38px;font-size:1.1rem;
+  cursor:pointer;display:grid;place-items:center;
+  backdrop-filter:blur(6px);transition:background .15s,transform .15s;}
+#vid-modal-close:hover{background:rgba(200,40,40,.8);transform:scale(1.1);}
+#vid-modal-title{position:absolute;top:14px;left:60px;right:60px;
+  text-align:center;color:rgba(255,255,255,.65);font-size:.83rem;
+  font-weight:600;pointer-events:none;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+footer{margin-top:40px;text-align:center;color:var(--ink-soft);
+  font-size:.85rem;padding-top:20px;border-top:1px solid var(--line);}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+@keyframes fadein{from{opacity:0;}to{opacity:1;}}
+
+@media(max-width:860px){
+  tbody td,thead th{padding:10px 8px;font-size:.88rem;}
+  .vid-stack,.vid-card,.vid-thumb-wrap{width:160px;}
+  .vid-thumb-wrap{height:90px;}
+}
+@media print{
+  body{background:#fff;}
+  .vid-card{background:#eee;border:1px solid #ccc;}
+  .vid-preview-frame,.vid-shield{display:none;}
+  #vid-modal{display:none!important;}
+}
+</style>
+</head>
+<body>
+
+  <!-- Modal -->
+  <div id="vid-modal" role="dialog" aria-modal="true">
+    <div id="vid-modal-inner">
+      <button id="vid-modal-close" onclick="closeModal()" aria-label="סגור">✕</button>
+      <div id="vid-modal-title"></div>
+      <iframe id="vid-modal-iframe" src="" allowfullscreen
+        allow="autoplay; fullscreen; picture-in-picture"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="נגן סרטון"></iframe>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="masthead">
+      <div class="glow"></div>
+      <p class="kicker">דרישות מינימום</p>
+      <h1>הגשה לקול קורא 720 תשפ"ז &mdash; <span class="brand">Prismind</span></h1>
+    </header>
+
+    <section class="feature" style="--d:0.00s">
+      <div class="feature-head">
+        <span class="fnum">1</span>
+        <h2 class="fname">הגשת פריטי למידה מותאמים אישית</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:58px">
+            <col style="width:24%">
+            <col style="width:38%">
+            <col style="width:220px">
+          </colgroup>
+          <thead><tr>
+            <th class="c-sub">תת-סעיף</th>
+            <th class="c-req">תוכן דרישת המינימום</th>
+            <th class="c-cap">אילו יכולות קיימות במערכת? (יש לפרט או לציין תאריך יעד)</th>
+            <th class="c-link">קישור לסרטון הוכחת יכולת</th>
+          </tr></thead>
+          <tbody>
+        <tr>
+          <td class="c-sub">1</td>
+          <td class="c-req">המערכת תתמוך בהגשת תכני למידה במגוון מקצועות, העומד בדרישות תוכן תשפ"ז</td>
+          <td class="c-cap">המערכת תומכת בהגשת תכני למידה מפלטפורמות חיצוניות, באמצעות התממשקות עם LTI לזיהוי משתמשים והעברת פרטי למידה וציונים, ועם xAPI להעברת נתוני למידה בזמן אמת.<br>בנוסף, קיימת פלטפורמה ליצירת תוכן המאפשת לייצר תכנים העומדים בכלל הדרישות מספקי התוכן. מחולל התוכן קיים כממשק ידידותי גם עבור מורים, המאפשר להם ליצור בקלות ובמהירות תכנים עשירים ומתקדמים לתלמידים שלהם. הפלטפורמה כוללת כלים מתקדמים ליצירת מסלולי למידה אפטיביים, מישוב AI, מטאדאטה שנוצר אוטומטית על תכני הלמידה, יצירת משחקים עם AI ועוד.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v1" onclick="openModal('v1','https://drive.google.com/file/d/1t0z1n1g4V2yjDMYAMquCW2r-3Rn4iLxI/preview','מחולל תוכן בסביבת הלמידה')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1t0z1n1g4V2yjDMYAMquCW2r-3Rn4iLxI/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="מחולל תוכן בסביבת הלמידה"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">מחולל תוכן בסביבת הלמידה</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">2</td>
+          <td class="c-req">הגשת התוכן תהיה בהתאם להעדפות הלומד, רמת הקושי המתאימה לפרופיל ולצרכי הלומד הנוכחי. המערכת תאפשר הגשת תכנים חלופיים מאושרים כאשר הלומד מתקשה.</td>
+          <td class="c-cap">קיימת מערכת המלצות חכמה המייצרת מסלולים ברמות שונות לפי סיווג התוכן וביצועי הלומד, כולל הנגשה של תכנים נוספים שאינם כלולים במקור.<br>ה-Agent מלווה הלמידה מתאים ללומד את המענה על בסיס פרופיל הלומד.<br>כיום התכנים המשלימים המונגשים לתלמיד נמצאים בצורה מובנית על גבי מסלולי התוכן. על מנת לאפשר הנגשה גמישה יותר של תכנים חלופיים - עד ה-31.7 יפותח מנגנון המאפשר ל-Agent להמליץ על תכנים משלימים בהתאם לפרופיל הלומד, כולל העדפות הלמידה והצרכים הסצפיפיים כגון פערי ידע ומיומנויות.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v2" onclick="openModal('v2','https://drive.google.com/file/d/1kO5fgwr46eixarsV2p7smPpmgGqWuCWX/preview','יצירת מסלולים בהתאם לרמת שליטה בידע')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1kO5fgwr46eixarsV2p7smPpmgGqWuCWX/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="יצירת מסלולים בהתאם לרמת שליטה בידע"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">יצירת מסלולים בהתאם לרמת שליטה בידע</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">3</td>
+          <td class="c-req">יש להציג לתלמיד את התקדמותו כולל מסרי סיום ופתיחה במעבר בין פרטי תוכן. המערכת תאפשר ללומד להבין היכן הוא נמצא, מה מצופה ממנו, האם הוא בקצב ובכיוון הנכון ומי יכול לסייע.</td>
+          <td class="c-cap">המערכת מציגה לתלמיד את קצב ההתקדמות הכללי שלו הן ביחס לכלל התכנים והן בתוך כל יחידת תוכן.<br>קיימת אפשרות להקפצה של ה-Agent להעברת מסרים, כולל מסרי סיום ופתיחה במעבר בין פריטי תוכן, התייחסות לקצב והפניה לסיוע, כולל עידוד של פנייה למורה והיעזרות בחברים. <br>כיום ההודעות מועברות רק באמצעות הקפצה של ה-Agent הפונה לתלמיד. עד ה-31.7 יפותחו הודעות פופ-אפ עם מסרים מובנים מראש.</td>
+          <td class="c-link"><span class="empty">—</span></td>
+        </tr>
+        <tr>
+          <td class="c-sub">4</td>
+          <td class="c-req">יש לתת לתלמיד שליטה בקצב הלימוד ולאפשר לו שליטה בחזרה אחורה לתוכן קודם.</td>
+          <td class="c-cap">לצד התוכן מונגשת לתלמיד 'מפת למידה' המציגה לו את שם היחידה, ההתקדמות הכללית שלו (ב-progress bar ובאחוזים) ופריטי התוכן הנלמדים במסלול שנוצר לו. <br>לתלמיד קיימת שליטה מלאה בקצב הלימוד כולל אפשרות חזרה אחורה לכל תוכן קודם.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v3" onclick="openModal('v3','https://drive.google.com/file/d/1uD-fDZ9eW5N_rZZz0j2ni58KaR-D4GAQ/preview','מפת למידה')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1uD-fDZ9eW5N_rZZz0j2ni58KaR-D4GAQ/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="מפת למידה"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">מפת למידה</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">5</td>
+          <td class="c-req">המערכת תציע הפסקות ללומד במהלך הלמידה בזמנים רלוונטיים.</td>
+          <td class="c-cap">כיום המערכת מזהה את זמן הלמידה של התלמיד בפועל ואת דפוסי הלמידה שלו. כאשר זמן הלמידה חורג מהזמן הצפוי, או כאשר התלמיד נקלע לדפוס למידה שאיננו אפקטיבי (לדוגמה רצף של ניחושים או טעויות), המערכת יכולה לזהות את הירידה באפקטיביות של הלמידה. עד ה-31.7 תפותח האפשרות להקפיץ לו הודעה הממליצה לו על הפסקה, באמצעות ה-Agent או כהודעת מערכת.</td>
+          <td class="c-link"><span class="empty">-</span></td>
+        </tr>
+        <tr>
+          <td class="c-sub">6</td>
+          <td class="c-req">במידה ותלמיד סגר את חלון הלמידה באמצע משימה ללא שמירה/הגשה, המערכת תאפשר להמשיך מאותה נקודה בכניסה הבאה לרציפות הלמידה.</td>
+          <td class="c-cap">המערכת שומרת באופן קבוע את ההתקדמות של התלמיד, גם כאשר הוא איננו שומר או מגיש את התשובה. כאשר התלמיד סוגר את חלון הלמידה באמצע משימה (לחילופין, במידה והמחשב נכבה או שהתלמיד יצא בטעות מהאתר) וחוזר אליו מאוחר יותר, הוא ממשיך מאותה נקודה, גם בכניסה הבאה שלו ללמידה.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v4" onclick="openModal('v4','https://drive.google.com/file/d/1JOM0NfzBNTOxKVKGm5HdXyDWun0oNLx5/preview','התלמיד סוגר את חלון הלמידה באמצע משימה וחוזר לאותה נקודה')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1JOM0NfzBNTOxKVKGm5HdXyDWun0oNLx5/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="התלמיד סוגר את חלון הלמידה באמצע משימה וחוזר לאותה נקודה"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">התלמיד סוגר את חלון הלמידה באמצע משימה וחוזר לאותה נקודה</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="feature" style="--d:0.06s">
+      <div class="feature-head">
+        <span class="fnum">2</span>
+        <h2 class="fname">מיפוי לומד ראשוני</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:58px">
+            <col style="width:24%">
+            <col style="width:38%">
+            <col style="width:220px">
+          </colgroup>
+          <thead><tr>
+            <th class="c-sub">תת-סעיף</th>
+            <th class="c-req">תוכן דרישת המינימום</th>
+            <th class="c-cap">אילו יכולות קיימות במערכת? (יש לפרט או לציין תאריך יעד)</th>
+            <th class="c-link">קישור לסרטון הוכחת יכולת</th>
+          </tr></thead>
+          <tbody>
+        <tr>
+          <td class="c-sub">1</td>
+          <td class="c-req">המיפוי ייווצר בשימושים הראשונים ויזין את פרופיל הלומד. יעסוק בהיבטים לימודיים, פסיכו-פדגוגיים וסביבתיים. יעבור אישור משרד החינוך, יהיה נעים וידידותי, ותוצאותיו יונגשו לדשבורד.</td>
+          <td class="c-cap">קיים שאלון מיפוי ראשוני המתייחס לתחומי עניין, תודעת צמיחה, מסוגלות עצמית ללמידה ומוטיבציה ללמידה. עד ה-31.7 נשלב בשאלון את השאלון שפותח על ידי משרד החינוך, ונוסיף חלק נוסף בהקשר של העדפות למידה (שמיעה / צפייה / קריאה).</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v5" onclick="openModal('v5','https://drive.google.com/file/d/1wDSdinXh_G2BBmVeeYvtEV0yb6uJMe2z/preview','שאלון מיפוי')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1wDSdinXh_G2BBmVeeYvtEV0yb6uJMe2z/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="שאלון מיפוי"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">שאלון מיפוי</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="feature" style="--d:0.12s">
+      <div class="feature-head">
+        <span class="fnum">3</span>
+        <h2 class="fname">סוכן למידה וליווי אישי</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:58px">
+            <col style="width:24%">
+            <col style="width:38%">
+            <col style="width:220px">
+          </colgroup>
+          <thead><tr>
+            <th class="c-sub">תת-סעיף</th>
+            <th class="c-req">תוכן דרישת המינימום</th>
+            <th class="c-cap">אילו יכולות קיימות במערכת? (יש לפרט או לציין תאריך יעד)</th>
+            <th class="c-link">קישור לסרטון הוכחת יכולת</th>
+          </tr></thead>
+          <tbody>
+        <tr>
+          <td class="c-sub">1</td>
+          <td class="c-req">שילוב סוכן למידה אישי שילווה את התלמיד ויהיה נגיש מכל מסך. יפשט/יעמיק הסברים, יזהה תסכול או חוסר הבנה ויציע חלופות פדגוגיות.</td>
+          <td class="c-cap">ה-Agent מוטמע בפורטל התלמיד כבועת צ'אט, תחת מעטפת הדשבורד, כך שהוא זמין במסכי התלמיד שבהם הצ'אט מופעל. הסוכן מקבל הקשר דינמי מהעמוד ומהפעילות הלימודית, ולכן יכול לענות ביחס למסך הנוכחי, לפשט או להעמיק הסבר, ולהציע רמז או הסבר קצר. <br>ה-Agent מבצע sentiment analysis במהלך השיחה, יודע לזהות תסכול ומתאים את הפנייה שלו בהתאם. הוא מונחה לזהות פערי הבנה ולהשלים אותם, בתהליך tutoring שמטרתו ללוות את הלמידה ולא 'להאכיל בכפית' את הלומד. ה-Agent מונחה להתאים את אופן השיחה לתלמיד על בסיס ההתכתבות הנוכחית והתכתבויות קודמות.<br>ה-Agent יודע לפשט ולהעמיק את ההסבר לפי בקשת התלמיד ולפי הניתוח של צרכי התלמיד המתבצע במהלך ההתכתבות.<br>כיום ה-Agent מחובר לפרופיל לומד בסיסי המכיל פרטים כגון שם, מגדר, גיל ותוצאות שאלון המיפוי (בנוסף הוא גם מחובר ללמידה בפועל של התלמיד באותו שיעור, כולל תשובות ודפוסי למידה).<br>עד ה-31.7 יפותח פרופיל לומד נרחב יותר הכולל גם את מיפוי הידע והמיומנויות, התמודדות של התלמיד עם רמות קושי שונות ותובנות כלליות שהמערכת מנתחת ביחס לתלמיד או שהמורה מזין לגביו. סוג ההסבר (פישוט/העמקה) יחובר לפרופיל הלומד, ולא יתבסס רק על זכרון השיחות עם התלמיד.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v6" onclick="openModal('v6','https://www.loom.com/embed/fc7f16c071ba47fca8c464d20a96d434?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true','נגישות הסוכן ממסך תלמיד')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://www.loom.com/embed/fc7f16c071ba47fca8c464d20a96d434?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="נגישות הסוכן ממסך תלמיד"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">נגישות הסוכן ממסך תלמיד</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div><div class="vid-card" id="card-v7" onclick="openModal('v7','https://www.loom.com/embed/7da27f53b444478db99af6e0d9b9769c?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true','פישוט והעמקת הסבר')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://www.loom.com/embed/7da27f53b444478db99af6e0d9b9769c?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="פישוט והעמקת הסבר"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">פישוט והעמקת הסבר</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div><div class="vid-card" id="card-v8" onclick="openModal('v8','https://www.loom.com/embed/47782c44448a4e399531cbbc8864eea1?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true','חוסר הבנה/תסכול וחלופה פדגוגית')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://www.loom.com/embed/47782c44448a4e399531cbbc8864eea1?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="חוסר הבנה/תסכול וחלופה פדגוגית"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">חוסר הבנה/תסכול וחלופה פדגוגית</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">2</td>
+          <td class="c-req">על הסוכן לזכור את שימושי התלמיד במערכת ולייצר רציפות גם בכניסות חוזרות, תוך עמידה בתקני אבטחת מידע בבינה מלאכותית (ללא העברת מידע מזהה).</td>
+          <td class="c-cap">ה-Agent זוכר את התלמיד. הבקאנד תומך ביצירת או חידוש סשן צ'אט לפי מזהה משתמש, פרופיל לומד בסיסי, שמירת הקשר דינמי, היסטוריית הודעות והזרקת הקשר זיכרון/פרופיל לשיחה. מבחינת פרטיות, קיימת הפרדה שמצמצמת שימוש במידע מזהה. בנוסף, קיימת תשתית המאפשרת למחוק את הזכרון אודות התלמיד, לפי בקשת התלמיד / בית הספר.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v9" onclick="openModal('v9','https://www.loom.com/embed/285178ba28694adba2bef511b48d705d?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true','שימוש בהעדפות למידה שנשמרו בפרופיל הלומד (בדוגמה הזו התלמיד בחר בעבר בתחום העניין כדורגל)')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://www.loom.com/embed/285178ba28694adba2bef511b48d705d?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="שימוש בהעדפות למידה שנשמרו בפרופיל הלומד (בדוגמה הזו התלמיד בחר בעבר בתחום העניין כדורגל)"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">שימוש בהעדפות למידה שנשמרו בפרופיל הלומד (בדוגמה הזו התלמיד בחר בעבר בתחום העניין כדורגל)</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div><div class="vid-card" id="card-v10" onclick="openModal('v10','https://www.loom.com/embed/bb3e88890b004f5989e074f4f5fb9e0b?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true','שמירה על פרטיות וללא שימוש במידע מזהה')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://www.loom.com/embed/bb3e88890b004f5989e074f4f5fb9e0b?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="שמירה על פרטיות וללא שימוש במידע מזהה"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">שמירה על פרטיות וללא שימוש במידע מזהה</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div><div class="vid-card" id="card-v11" onclick="openModal('v11','https://www.loom.com/embed/6d52ce69ea1541409fb3d4021eb6f660?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true','רציפות לאחר כניסה חוזרת')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://www.loom.com/embed/6d52ce69ea1541409fb3d4021eb6f660?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="רציפות לאחר כניסה חוזרת"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">רציפות לאחר כניסה חוזרת</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">3</td>
+          <td class="c-req">הסוכן יתמוך בשפות עברית וערבית ויאפשר תקשורת טקסטואלית.</td>
+          <td class="c-cap">הסוכן תומך בשפות עברית וערבית, הן בהתכתבות והן בדיבור.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v12" onclick="openModal('v12','https://www.loom.com/embed/e4d5ddaf1b8342fa89d1cef169ee5ba3?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true','תקשורת טקסטואלית בערבית במצב טקסט בלבד ובמצב אוואטר')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://www.loom.com/embed/e4d5ddaf1b8342fa89d1cef169ee5ba3?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="תקשורת טקסטואלית בערבית במצב טקסט בלבד ובמצב אוואטר"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">תקשורת טקסטואלית בערבית במצב טקסט בלבד ובמצב אוואטר</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">4</td>
+          <td class="c-req">הסוכן יהווה גורם שמעדכן את פרופיל הלומד על בסיס האינטראקציה ביניהם.</td>
+          <td class="c-cap">קיימת תשתית להעברת נתוני אינטראקציה לבקאנד, כולל עדכון פרופיל לומד.<br>ב-31.7 יושלם אפיון לפרופיל לומד נרחב, ובסיום כל אינטראקציה יבוצע ניתוח לצורך עדכון מסודר של משתנים רלוונטיים בפרופיל הלומד הנרחב.</td>
+          <td class="c-link"><span class="empty">קיים בבקאנד, אין סרטון רלוונטי</span></td>
+        </tr>
+        <tr>
+          <td class="c-sub">5</td>
+          <td class="c-req">על הסוכן לפעול באופן יזום במקרים של: זיהוי חוסר פעילות ממושך, זיהוי דפוס טעויות חוזר (תפיסה שגויה), ומתן חיזוק חיובי/עידוד מוטיבציוני בעת הצלחה או מאמץ ניכר.</td>
+          <td class="c-cap">קיים מנגנון פעולה יזומה בצ'אט, והצ'אט נפתח אוטומטית כדי להציג את פניית ה-Agent לתלמיד. המנגנון מתאים להצגת רמז קצר במקרה של חוסר פעילות, הצעת ייצוג חלופי במקרה של דפוס טעויות חוזר, וחיזוק חיובי במקרה של הצלחה או מאמץ מתמשך. <br>עד ה-31.7 המידע הרלוונטי לזיהוי היעדר פעילות במערכת, דפוס טעויות, הצלחה ומאמץ - יועבר ל-Agent לצורך יזימה של פנייה לתלמיד.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v13" onclick="openModal('v13','https://www.loom.com/embed/124ea360b40444e7ac373ab3da483605?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true','זיהוי חוסר פעילות ממושך בזמן תרגול')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://www.loom.com/embed/124ea360b40444e7ac373ab3da483605?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="זיהוי חוסר פעילות ממושך בזמן תרגול"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">זיהוי חוסר פעילות ממושך בזמן תרגול</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div><div class="vid-card" id="card-v14" onclick="openModal('v14','https://www.loom.com/embed/c75b22d10b9c47a6b96e00854450bb90?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true','זיהוי דפוס טעויות חוזר המעיד על תפיסה שגויה')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://www.loom.com/embed/c75b22d10b9c47a6b96e00854450bb90?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="זיהוי דפוס טעויות חוזר המעיד על תפיסה שגויה"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">זיהוי דפוס טעויות חוזר המעיד על תפיסה שגויה</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div><div class="vid-card" id="card-v15" onclick="openModal('v15','https://www.loom.com/embed/d58158edc9b54540984c5a01a6f586a5?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true','עידוד מוטיבציוני בעת הצלחה או מאמץ ניכר')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://www.loom.com/embed/d58158edc9b54540984c5a01a6f586a5?hide_owner=true&amp;hide_share=true&amp;hide_title=true&amp;hideEmbedTopBar=true"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="עידוד מוטיבציוני בעת הצלחה או מאמץ ניכר"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">עידוד מוטיבציוני בעת הצלחה או מאמץ ניכר</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">6</td>
+          <td class="c-req">עמידה בדיני הגנת הפרטיות, אבטחת מידע והנחיות משרד החינוך לשימור שלומות ומוגנות תלמידים בשיח מולם.</td>
+          <td class="c-cap">קיימת תשתית בטיחות ומוגנות בצ'אט: המערכת כוללת Prompt Layers ברמת רשת ובית ספר, בדיקות guardrails לקלט ולפלט, ומנגנון החלפת הודעה במקרה של תגובה שאינה עומדת בכללי המוגנות. קיימים גם מנגנונים לצמצום מידע מזהה, כולל שימוש בפרופיל לומד לא מזהה והימנעות מהעברת ערכי שאלון גולמיים לסוכן.</td>
+          <td class="c-link"><span class="empty">קיים בבקאנד, אין סרטון רלוונטי</span></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="feature" style="--d:0.18s">
+      <div class="feature-head">
+        <span class="fnum">4</span>
+        <h2 class="fname">דשבורד (צד) תלמיד</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:58px">
+            <col style="width:24%">
+            <col style="width:38%">
+            <col style="width:220px">
+          </colgroup>
+          <thead><tr>
+            <th class="c-sub">תת-סעיף</th>
+            <th class="c-req">תוכן דרישת המינימום</th>
+            <th class="c-cap">אילו יכולות קיימות במערכת? (יש לפרט או לציין תאריך יעד)</th>
+            <th class="c-link">קישור לסרטון הוכחת יכולת</th>
+          </tr></thead>
+          <tbody>
+        <tr>
+          <td class="c-sub">1</td>
+          <td class="c-req">הצגת פרטיו האישיים של הלומד - שם מלא.</td>
+          <td class="c-cap">בדשבורד מורה - פרטי הלומד מוצגים בצורה מפורטת, כולל תמונה ופרטים אישיים רלוונטיים, במידה והוזנו על ידי בית הספר (תאריך לידה, טלפון, כתובת). כמו כן מוצגים פרטי המחנך, המנטור ופרטי קשר של ההורים.<br>למורה קיימת האפשרות להוסיף פרטי אנשי קשר נוספים.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v16" onclick="openModal('v16','https://drive.google.com/file/d/1bIvQ5P0NWRzFpt_c5pw1ZhlxNE-qLB4T/preview','פרטי תלמיד')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1bIvQ5P0NWRzFpt_c5pw1ZhlxNE-qLB4T/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="פרטי תלמיד"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">פרטי תלמיד</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">2</td>
+          <td class="c-req">הצגת המקצועות אותם התלמיד לומד והתקדמותו בכל אחד מהם ביחס לתוכנית הלימודים.</td>
+          <td class="c-cap">קיים דשבורד תלמיד ייעודי עבור כל מקצוע, בו התלמיד יכול לראות את ההתקדמות שלו בתכני הלמידה.<br>עד ה-31.7 יושלם פיתוח של דשבורד מעודכן (מצורף בסרטון מוקאפ).</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v17" onclick="openModal('v17','https://drive.google.com/file/d/1A8TnmXeIEfVgWgv_Hwj0361IR2pJbctV/preview','סרטון דשבורד תלמיד (מוקאפ לדשבורד מעודכן)')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1A8TnmXeIEfVgWgv_Hwj0361IR2pJbctV/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="סרטון דשבורד תלמיד (מוקאפ לדשבורד מעודכן)"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">סרטון דשבורד תלמיד (מוקאפ לדשבורד מעודכן)</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">3</td>
+          <td class="c-req">רשימת פריטי ידע בהם המערכת / מורה זיהתה כי התלמיד התקשה.</td>
+          <td class="c-cap">בדשבורד התלמיד, התלמיד יכול לעקוב אחר ההתקדמות שלו ביעדי הלמידה כולל לקבל אינדיקציה על נושאים ספציפיים בהם המערכת זיהתה כי הוא מתקשה.<br>עד ה-31.7 יושלם פיתוח של דשבורד מעודכן (מצורף בסרטון מוקאפ).</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v18" onclick="openModal('v18','https://drive.google.com/file/d/1A8TnmXeIEfVgWgv_Hwj0361IR2pJbctV/preview','סרטון דשבורד תלמיד (מוקאפ לדשבורד מעודכן)')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1A8TnmXeIEfVgWgv_Hwj0361IR2pJbctV/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="סרטון דשבורד תלמיד (מוקאפ לדשבורד מעודכן)"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">סרטון דשבורד תלמיד (מוקאפ לדשבורד מעודכן)</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">4</td>
+          <td class="c-req">צפייה ועדכון יעדים ומטרות משיחות מנטורינג.</td>
+          <td class="c-cap">במערכת קיים אזור בצד תלמיד המאפשר לו להציב מטרות ויעדים בלמידה ובזירות החיים השונות. התלמיד יכול ליצור מטרות חדשות ולערוך מטרות קיימות, כמו גם להתכתב עם המנטור שלו על המטרות שנוצרו ולעקוב אחר ההתקדמות בהשגת המטרות. התלמיד גם מתוגמל בנקודות וירטואליות על יצירת ומימוש מטרות.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v19" onclick="openModal('v19','https://drive.google.com/file/d/1NmXWZUua6rAO7_Qx4SvcNbChJ_AUWR8o/preview','סרטון צפייה ועדכון יעדים ומטרות משיחות מנטורינג')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1NmXWZUua6rAO7_Qx4SvcNbChJ_AUWR8o/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="סרטון צפייה ועדכון יעדים ומטרות משיחות מנטורינג"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">סרטון צפייה ועדכון יעדים ומטרות משיחות מנטורינג</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">5</td>
+          <td class="c-req">הצגת נתונים מתוך המיפוי הראשוני של התלמיד (תחומי עניין, העדפות).</td>
+          <td class="c-cap">קיים דשבורד תלמיד ייעודי המציג את הנתונים השונים. כיום התלמיד יכול לראות בו את תחומי העניין שלו כפי שהמערכת זיהתה אותן, על בסיס שאלון המיפוי בתחילת הלמידה ועל בסיס הבחירה במסלולים. <br>עד ה-31.7 יושלם פיתוח של דשבורד מעודכן (מצורף בסרטון מוקאפ). במסגרת עדכון זה יתווספו גם העדפות הלמידה שלו (קריאה וכתיבה של טקסט / צפייה בסרטונים / שמיעה של פודקאסטים), כפי שיעלה משאלון המיפוי.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v20" onclick="openModal('v20','https://drive.google.com/file/d/1A8TnmXeIEfVgWgv_Hwj0361IR2pJbctV/preview','סרטון דשבורד תלמיד (מוקאפ לדשבורד מעודכן)')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1A8TnmXeIEfVgWgv_Hwj0361IR2pJbctV/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="סרטון דשבורד תלמיד (מוקאפ לדשבורד מעודכן)"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">סרטון דשבורד תלמיד (מוקאפ לדשבורד מעודכן)</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">6</td>
+          <td class="c-req">הצגת מדדי כשירויות הכוללות את רכיבי הפעלנות. המידע יתעדכן בזמן אמת, ללא ציונים מספריים, ויבוסס על רפלקציה והתנסות.</td>
+          <td class="c-cap">עד ה-31.7 יושלם פיתוח של דשבורד מעודכן (מצורף בסרטון מוקאפ), הכולל גם התייחסות למדדי הכשירויות. המדד מיוצג כמחוג, המאפשר לקבל אינדיקציה כללית, אך ללא ציונים מספריים.<br>המדדים ישוקפו על בסיס המיפוי הראשוני אך יעודכנו בהתאם לרפלקציה ולנתונים המתקבלים במערכת במהלך שנת הלימודים.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v21" onclick="openModal('v21','https://drive.google.com/file/d/1A8TnmXeIEfVgWgv_Hwj0361IR2pJbctV/preview','סרטון דשבורד תלמיד (מוקאפ לדשבורד מעודכן)')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1A8TnmXeIEfVgWgv_Hwj0361IR2pJbctV/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="סרטון דשבורד תלמיד (מוקאפ לדשבורד מעודכן)"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">סרטון דשבורד תלמיד (מוקאפ לדשבורד מעודכן)</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="feature" style="--d:0.24s">
+      <div class="feature-head">
+        <span class="fnum">5</span>
+        <h2 class="fname">הגדרת יעדים בשיחות מורה ולומד</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:58px">
+            <col style="width:24%">
+            <col style="width:38%">
+            <col style="width:220px">
+          </colgroup>
+          <thead><tr>
+            <th class="c-sub">תת-סעיף</th>
+            <th class="c-req">תוכן דרישת המינימום</th>
+            <th class="c-cap">אילו יכולות קיימות במערכת? (יש לפרט או לציין תאריך יעד)</th>
+            <th class="c-link">קישור לסרטון הוכחת יכולת</th>
+          </tr></thead>
+          <tbody>
+        <tr>
+          <td class="c-sub">1</td>
+          <td class="c-req">המערכת תאפשר תיעוד שיחות מנטורינג (תמיכה, ליווי והצבת יעדים) המתקיימות פרונטלית.</td>
+          <td class="c-cap">במערכת קיים אזור צמיחה אישית בצד תלמיד ובצד מנטור. המערכת מאפשרת לתלמיד להציב, לבד או יחד עם המנטור, יעדים אישיים בלמידה ובזירות החיים השונות.<br>בנוסף, המערכת מאפשרת תיעוד שיחות מנטורינג המתקיימות פרונטלית. התיעוד מתייחס הן להיבטים של תוכן השיחה והן לתהליך עצמו.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v22" onclick="openModal('v22','https://drive.google.com/file/d/1UekYJBl2XK1psh90vRJZ_-y2MQriD8ZW/preview','הצבת יעדים ותיעוד שיחות')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1UekYJBl2XK1psh90vRJZ_-y2MQriD8ZW/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="הצבת יעדים ותיעוד שיחות"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">הצבת יעדים ותיעוד שיחות</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">2</td>
+          <td class="c-req">המערכת תאפשר צפייה בתיעוד השיחות הן למורים והן לתלמיד שהשתתף בשיחה בלבד.</td>
+          <td class="c-cap">הצפייה בתיעוד השיחות מוגבלת למנטור. עד ה-31.7 תתאפשר לשתף את התלמיד בתיעוד השיחה.</td>
+          <td class="c-link"><span class="empty">—</span></td>
+        </tr>
+        <tr>
+          <td class="c-sub">3</td>
+          <td class="c-req">אפשרות למורה למלא תיעוד על הלומד (חשוף רק למורה), עם הגדרת הרשאות שיתוף למורים אחרים או רק למורה ולתלמיד.</td>
+          <td class="c-cap">עד ה-31.7 תהיה קיימת אפשרות לשיתוף משתמשים אחרים.</td>
+          <td class="c-link"><span class="empty">אין סרטון רלוונטי</span></td>
+        </tr>
+        <tr>
+          <td class="c-sub">4</td>
+          <td class="c-req">אפשרות ללומד למלא תיעוד על השיחות, הכולל: תאריך, שם המורה והלומד, שלב המפגש, תיעוד השיחה, וצעדים להמשך (דד-ליין).</td>
+          <td class="c-cap">עד ה-31.7 יפותח אזור תיעוד שיחות בצד תלמיד.</td>
+          <td class="c-link"><span class="empty">אין סרטון רלוונטי</span></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="feature" style="--d:0.30s">
+      <div class="feature-head">
+        <span class="fnum">6</span>
+        <h2 class="fname">תצוגת מורה - המלצות ותובנות ברמת התלמיד</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:58px">
+            <col style="width:24%">
+            <col style="width:38%">
+            <col style="width:220px">
+          </colgroup>
+          <thead><tr>
+            <th class="c-sub">תת-סעיף</th>
+            <th class="c-req">תוכן דרישת המינימום</th>
+            <th class="c-cap">אילו יכולות קיימות במערכת? (יש לפרט או לציין תאריך יעד)</th>
+            <th class="c-link">קישור לסרטון הוכחת יכולת</th>
+          </tr></thead>
+          <tbody>
+        <tr>
+          <td class="c-sub">1</td>
+          <td class="c-req">רשימת פריטי ידע בהם המערכת / מורה זיהתה כי התלמיד התקשה.</td>
+          <td class="c-cap">בדשבורד המורה, המערכת מציגה את ההתקדמות של הקבוצה ככלל ושל כל תלמיד בפרט, ביעדי הלמידה. קיימת אינדיקציה על תכני ידע ספצפיים שבהם התלמיד התקשה, כולל במיפוי הקבוצתי (תלמידים מתקשים מובלטים), וכן בדשבורד ברמת התלמיד.<br>עד ה-31.7 יושלם פיתוח של דשבורד מעודכן (מצורף בסרטון מוקאפ).</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v23" onclick="openModal('v23','https://drive.google.com/file/d/1bvmqCYMLprrJRrI7A1WCgvzcshfwaMU-/preview','סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1bvmqCYMLprrJRrI7A1WCgvzcshfwaMU-/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">2</td>
+          <td class="c-req">הצעת המלצות פדגוגיות מותאמות: חיזוק, תרגול נוסף, העמקה, העשרה או התערבות חינוכית. תובנות יוצגו בזמן אמת, עם Explainable AI וללא השוואות.</td>
+          <td class="c-cap">בדשבורד המורה, המערכת כוללת אזור של תובנות והמלצות, כולל אפשרות לצפות בתובנות קודמות. המערכת מציגה ביחס לכל תובנה המלצה פדגוגית מתאימה, כולל אפשרות לביצוע פעולות דרך המערכת כגון פנייה לתלמיד, יצירת פגישה ביומן ותיעוד הערות במערכת. מתוכננת אפשרות לשליחת עידודים ונקודות לתלמיד דרך המערכת עצמה.<br>עד ה-31.7 יושלם פיתוח של דשבורד מעודכן (מצורף בסרטון מוקאפ).</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v24" onclick="openModal('v24','https://drive.google.com/file/d/1bvmqCYMLprrJRrI7A1WCgvzcshfwaMU-/preview','סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1bvmqCYMLprrJRrI7A1WCgvzcshfwaMU-/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">3</td>
+          <td class="c-req">המערכת תאפשר למורה להזין תובנות שלו על התלמיד (חוזקות, חולשות, אתגרים) שיכללו בפרופיל הלומד.</td>
+          <td class="c-cap">עד ה-31.7 יושלם פיתוח של דשבורד מעודכן (מצורף בסרטון מוקאפ).<br>דשבורד זה יאפשר למורה גם להזין תובנות שלו, שיישמרו למורה באזור התובנות והמערכת תשקלל אותן בצורה מתאימה בפרופיל התלמיד.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v25" onclick="openModal('v25','https://drive.google.com/file/d/1bvmqCYMLprrJRrI7A1WCgvzcshfwaMU-/preview','סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1bvmqCYMLprrJRrI7A1WCgvzcshfwaMU-/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">4</td>
+          <td class="c-req">סינון לפי מקצוע/תחום עניין למניעת עומס קוגניטיבי, והצגת התקדמות התלמיד ביחס ליעדי הלמידה.</td>
+          <td class="c-cap">הדשבורד מאפשר סינון לפי מקצוע. <br>לא ברורה לנו הדרישה לסנן לפי תחום עניין.</td>
+          <td class="c-link"><span class="empty">—</span></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="feature" style="--d:0.36s">
+      <div class="feature-head">
+        <span class="fnum">6</span>
+        <h2 class="fname">תצוגת מורה - המלצות ותובנות ברמת הקבוצה</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:58px">
+            <col style="width:24%">
+            <col style="width:38%">
+            <col style="width:220px">
+          </colgroup>
+          <thead><tr>
+            <th class="c-sub">תת-סעיף</th>
+            <th class="c-req">תוכן דרישת המינימום</th>
+            <th class="c-cap">אילו יכולות קיימות במערכת? (יש לפרט או לציין תאריך יעד)</th>
+            <th class="c-link">קישור לסרטון הוכחת יכולת</th>
+          </tr></thead>
+          <tbody>
+        <tr>
+          <td class="c-sub">1</td>
+          <td class="c-req">הצגת תמונת מצב קבוצתית: מגמות הישגים, מעורבות (אחוז פעילים, זמני פעילות) והתקדמות.</td>
+          <td class="c-cap">עד ה-31.7 יושלם פיתוח של דשבורד קבוצתי מעודכן, אשר יכלול מגמות הישגים, מעורבות והתקדמות.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v26" onclick="openModal('v26','https://drive.google.com/file/d/1bvmqCYMLprrJRrI7A1WCgvzcshfwaMU-/preview','סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1bvmqCYMLprrJRrI7A1WCgvzcshfwaMU-/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+        <tr>
+          <td class="c-sub">2</td>
+          <td class="c-req">סימון תלמידים כ"דורשים תשומת לב מיידית" (אי-פעילות או שיעור הצלחה נמוך במשימות עוקבות) עם אפשרות הגדרה נוספת ע"י הספק.</td>
+          <td class="c-cap">בדשבורד, מוצג למורה מיפוי של רמת השליטה של התלמידים בתכני הלמידה השונים. בעיצוב המעודכן, תלמידים מתקשים מובלטים, כך שיהיה ברור למורה אילו תלמידים צריכים עזרה ובאיזה נושאים.<br>בנוסף המערכת תציג באזור נפרד תלמידים הדורשים תשומת לב מיידית, על בסיס הישגים ומעורבות. כמו כן מתוכננת הצגה של תלמידים הדורשים תשומת לב על בסיס דפוסי למידה שאינם אפקטיביים (בתהליך אפיון).</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v27" onclick="openModal('v27','https://drive.google.com/file/d/1bvmqCYMLprrJRrI7A1WCgvzcshfwaMU-/preview','סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1bvmqCYMLprrJRrI7A1WCgvzcshfwaMU-/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">סרטון דשבורד מורה (מוקאפ לדשבורד מעודכן)</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="feature" style="--d:0.42s">
+      <div class="feature-head">
+        <span class="fnum">7</span>
+        <h2 class="fname">איסוף משוב ממשתמשי המערכת</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:58px">
+            <col style="width:24%">
+            <col style="width:38%">
+            <col style="width:220px">
+          </colgroup>
+          <thead><tr>
+            <th class="c-sub">תת-סעיף</th>
+            <th class="c-req">תוכן דרישת המינימום</th>
+            <th class="c-cap">אילו יכולות קיימות במערכת? (יש לפרט או לציין תאריך יעד)</th>
+            <th class="c-link">קישור לסרטון הוכחת יכולת</th>
+          </tr></thead>
+          <tbody>
+        <tr>
+          <td class="c-sub">1</td>
+          <td class="c-req">מנגנון דיווח על תקלות או בעיות טכניות מתוך המערכת ומחוצה לה (עם גישה מוסדרת לאנשי משרד החינוך).</td>
+          <td class="c-cap">למערכת קיים מנגנון תמיכה מסודר המאפשר לפנות ביחס לתקלות או בעיות טכניות. הפניות מתבצעות הן מתוך המערכת באמצעות כפתור 'תמיכה' והן באמצעות פניות בוואטסאפ ודרך הטלפון.<br>בכפתור התמיכה במערכת קיימים גם מדריכים כתובים ומוקלטים לשימוש בסיסי ושאלות נפוצות.<br>ניתן לצרף לפניות גם הקלטת מסך של הבעיה הטכנית וכן התמיכה מאפשרת השתלטות מרחוק על מנת לפתור את התקלה בצורה בלתי אמצעית.<br>קיים מנגנון דיווח על פניות ותקלות, כולל גישה מוסדרת לאנשי משרד החינוך, בפלפטורמת Monday.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v28" onclick="openModal('v28','https://drive.google.com/file/d/1lRgn_lFSAseyRSlzFXGsKZblbzw5v-iF/preview','ממשק תמיכה בתוך המערכת')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1lRgn_lFSAseyRSlzFXGsKZblbzw5v-iF/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="ממשק תמיכה בתוך המערכת"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">ממשק תמיכה בתוך המערכת</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div><div class="vid-card" id="card-v29" onclick="openModal('v29','https://drive.google.com/file/d/1-RFvQJcAF0zkFLo-_CE1d-6P49l2uykY/preview','לוח פניות ותקלות בפלטפורמת Monday, עם גישה לאנשי משרד החינוך')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1-RFvQJcAF0zkFLo-_CE1d-6P49l2uykY/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="לוח פניות ותקלות בפלטפורמת Monday, עם גישה לאנשי משרד החינוך"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">לוח פניות ותקלות בפלטפורמת Monday, עם גישה לאנשי משרד החינוך</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="feature" style="--d:0.48s">
+      <div class="feature-head">
+        <span class="fnum">8</span>
+        <h2 class="fname">ניהול ארגוני ומנגנון הרשאות</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:58px">
+            <col style="width:24%">
+            <col style="width:38%">
+            <col style="width:220px">
+          </colgroup>
+          <thead><tr>
+            <th class="c-sub">תת-סעיף</th>
+            <th class="c-req">תוכן דרישת המינימום</th>
+            <th class="c-cap">אילו יכולות קיימות במערכת? (יש לפרט או לציין תאריך יעד)</th>
+            <th class="c-link">קישור לסרטון הוכחת יכולת</th>
+          </tr></thead>
+          <tbody>
+        <tr>
+          <td class="c-sub">1</td>
+          <td class="c-req">קיום ישויות המערכת: בית ספר, מורה, מנהל, תלמיד, קבוצת לימוד (והרשאות/מידור בהתאם).</td>
+          <td class="c-cap">קיימת מערכת לניהול משתמשים, הכוללת את כלל הישויות: רשת בתי ספר, בית ספר בודד, מנהל, רכזים, מורה, תלמיד, קבוצת לימוד. לכל ישות קיים מנגנון הרשאות דיפולטיבי, כולל אפשרות לשייך הרשאות שונות בצורה מותאמת למשתמשים ספציפיים.</td>
+          <td class="c-link"><div class="vid-stack"><div class="vid-card" id="card-v30" onclick="openModal('v30','https://drive.google.com/file/d/1pcpFXb8MOeo40pPDt6NVph03t4X9gHBW/preview','מערכת ניהול משתמשים')">
+  <div class="vid-thumb-wrap">
+    <iframe class="vid-preview-frame"
+      src="https://drive.google.com/file/d/1pcpFXb8MOeo40pPDt6NVph03t4X9gHBW/preview"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      tabindex="-1"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="מערכת ניהול משתמשים"></iframe>
+    <div class="vid-shield">
+      <div class="vid-play-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.52)"/>
+          <polygon points="17,13 35,22 17,31" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="vid-label">מערכת ניהול משתמשים</div>
+  <div class="vid-open-btn"><span>▶</span> פתח סרטון</div>
+</div></div></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>הגשה לקול קורא 720 תשפ"ז &middot; Prismind</footer>
+  </div>
+
+  <script>
+function openModal(cid, embedSrc, title) {
+  const decoded = embedSrc.replace(/&amp;/g,'&');
+  document.getElementById('vid-modal-iframe').src = decoded;
+  document.getElementById('vid-modal-title').textContent = title || '';
+  document.getElementById('vid-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('vid-modal').classList.remove('open');
+  setTimeout(function(){ document.getElementById('vid-modal-iframe').src=''; }, 250);
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+document.getElementById('vid-modal').addEventListener('click', function(e){
+  if(e.target===this) closeModal();
+});
+</script>
+</body>
+</html>
